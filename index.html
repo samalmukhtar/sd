@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول الضرب التفاعلي - الصف الخامس الابتدائي</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #4caf50;
+            --accent-color: #81c784;
+            --light-color: #e8f5e9;
+            --dark-color: #1b5e20;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            direction: rtl;
+            background-image: linear-gradient(to bottom, #e8f5e9, #f5f5f5);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--accent-color);
+        }
+        h1 {
+            text-align: center;
+            color: var(--dark-color);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        /* تنسيقات أزرار الجداول */
+        .table-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .table-btn {
+            padding: 10px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .table-btn:hover {
+            background-color: var(--dark-color);
+            transform: translateY(-2px);
+        }
+        .table-btn.active {
+            background-color: var(--dark-color);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* تنسيقات جداول الضرب */
+        .multiplication-section {
+            margin-bottom: 40px;
+        }
+        .multiplication-table {
+            display: grid;
+            gap: 2px;
+            margin-bottom: 30px;
+            background-color: var(--light-color);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .cell {
+            padding: 12px;
+            text-align: center;
+            background-color: white;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+        }
+        .cell:hover {
+            background-color: var(--light-color);
+            transform: scale(1.05);
+        }
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .row-header {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .highlight {
+            background-color: var(--accent-color);
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        /* تنسيقات نافذة البوب أب */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            border: 3px solid var(--primary-color);
+            max-width: 90%;
+        }
+        .popup-content {
+            text-align: center;
+        }
+        .popup h3 {
+            margin-top: 0;
+            color: var(--dark-color);
+        }
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+        
+        /* تنسيقات قسم الهندسة */
+        .geometry-section {
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .geometry-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .geometry-input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            flex-grow: 1;
+        }
+        .geometry-btn {
+            padding: 8px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .geometry-canvas {
+            width: 100%;
+            height: 300px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: white;
+        }
+        
+        /* تنسيقات قسم التمرين */
+        .practice-section {
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .practice-question {
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        input {
+            padding: 8px;
+            font-size: 16px;
+            width: 80px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .correct {
+            color: var(--primary-color);
+        }
+        .incorrect {
+            color: #e74c3c;
+        }
+        
+        /* تنسيقات قسم ملحقات المراجعة */
+        .review-materials {
+            margin-top: 40px;
+        }
+        .subject {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            border-right: 4px solid var(--primary-color);
+        }
+        .subject h2 {
+            color: var(--dark-color);
+            margin-top: 0;
+        }
+        .topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .topic {
+            background-color: #e1f0fa;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>جدول الضرب التفاعلي - الصف الخامس الابتدائي</h1>
+        
+        <!-- أزرار اختيار الجدول -->
+        <div class="table-selector">
+            <button class="table-btn active" onclick="showTable(12)">جدول الضرب إلى 12</button>
+            <button class="table-btn" onclick="showTable(15)">جدول الضرب إلى 15</button>
+            <button class="table-btn" onclick="showFullTable()">جدول الضرب الكامل (12×12)</button>
+            <button class="table-btn" onclick="showGeometry()">الآلة الحاسبة الهندسية</button>
+        </div>
+        
+        <!-- قسم جداول الضرب -->
+        <div class="multiplication-section" id="multiplicationSection">
+            <div class="controls">
+                <button onclick="highlightTable(2)">جدول 2</button>
+                <button onclick="highlightTable(3)">جدول 3</button>
+                <button onclick="highlightTable(4)">جدول 4</button>
+                <button onclick="highlightTable(5)">جدول 5</button>
+                <button onclick="highlightTable(6)">جدول 6</button>
+                <button onclick="highlightTable(7)">جدول 7</button>
+                <button onclick="highlightTable(8)">جدول 8</button>
+                <button onclick="highlightTable(9)">جدول 9</button>
+                <button onclick="highlightTable(10)">جدول 10</button>
+                <button onclick="highlightTable(11)">جدول 11</button>
+                <button onclick="highlightTable(12)">جدول 12</button>
+                <button onclick="resetHighlight()">إعادة تعيين</button>
+            </div>
+            
+            <div class="multiplication-table" id="multiplicationTable">
+                <!-- سيتم ملء الجدول بواسطة JavaScript -->
+            </div>
+        </div>
+        
+        <!-- قسم الآلة الحاسبة الهندسية -->
+        <div class="geometry-section" id="geometrySection" style="display: none;">
+            <h2>الآلة الحاسبة الهندسية</h2>
+            <div class="geometry-controls">
+                <input type="text" class="geometry-input" id="shapeInput" placeholder="اكتب اسم الشكل (مربع، مستطيل، مثلث، دائرة)">
+                <button class="geometry-btn" onclick="drawShape()">ارسم</button>
+                <button class="geometry-btn" onclick="clearCanvas()">مسح</button>
+            </div>
+            <canvas class="geometry-canvas" id="geometryCanvas"></canvas>
+        </div>
+        
+        <!-- قسم التمرين -->
+        <div class="practice-section">
+            <h2>تمرين على جدول الضرب</h2>
+            <div class="practice-question" id="question">ما هو ناتج ضرب <span id="num1">5</span> × <span id="num2">3</span>؟</div>
+            <div style="text-align: center;">
+                <input type="number" id="answer" placeholder="الإجابة">
+                <button onclick="checkAnswer()">تحقق</button>
+            </div>
+            <div class="result" id="result"></div>
+            <div style="text-align: center; margin-top: 15px;">
+                <button onclick="generateQuestion()">سؤال جديد</button>
+            </div>
+        </div>
+        
+        <!-- قسم ملحقات المراجعة -->
+        <div class="review-materials">
+            <h2>ملحقات مراجعة الصف الخامس الابتدائي</h2>
+            
+            <div class="subject">
+                <h2>الرياضيات</h2>
+                <div class="topics">
+                    <div class="topic">جدول الضرب والقسمة</div>
+                    <div class="topic">الكسور العادية والعشرية</div>
+                    <div class="topic">الأشكال الهندسية</div>
+                    <div class="topic">المحيط والمساحة</div>
+                    <div class="topic">الزوايا والقياس</div>
+                    <div class="topic">المعادلات البسيطة</div>
+                </div>
+            </div>
+            
+            <div class="subject">
+                <h2>العلوم</h2>
+                <div class="topics">
+                    <div class="topic">الكائنات الحية وبيئاتها</div>
+                    <div class="topic">الطاقة وأنواعها</div>
+                    <div class="topic">المادة وخواصها</div>
+                    <div class="topic">النظام الشمسي</div>
+                    <div class="topic">جهاز الهضم والتنفس</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة البوب أب -->
+    <div class="overlay" id="overlay" onclick="closePopup()"></div>
+    <div class="popup" id="popup">
+        <button class="popup-close" onclick="closePopup()">×</button>
+        <div class="popup-content">
+            <h3 id="popupTitle">جدول الضرب</h3>
+            <p id="popupContent"></p>
+        </div>
+    </div>
+
+    <script>
+        // المتغيرات العامة
+        let currentTableSize = 12;
+        let num1, num2;
+        
+        // إنشاء جدول الضرب الأساسي
+        function createTable(size) {
+            const table = document.getElementById('multiplicationTable');
+            table.innerHTML = '';
+            table.style.gridTemplateColumns = `repeat(${size + 1}, 1fr)`;
+            
+            // إنشاء الصف الأول (الرؤوس)
+            for (let i = 0; i <= size; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell header';
+                cell.textContent = i === 0 ? '×' : i;
+                table.appendChild(cell);
+            }
+            
+            // إنشاء بقية الصفوف
+            for (let i = 1; i <= size; i++) {
+                // رأس الصف
+                const rowHeader = document.createElement('div');
+                rowHeader.className = 'cell row-header';
+                rowHeader.textContent = i;
+                table.appendChild(rowHeader);
+                
+                // خلايا الصف
+                for (let j = 1; j <= size; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.textContent = i * j;
+                    cell.id = `cell-${i}-${j}`;
+                    cell.onclick = function() {
+                        showMultiplication(i, j);
+                    };
+                    table.appendChild(cell);
+                }
+            }
+        }
+        
+        // إنشاء جدول الضرب الكامل (12×12)
+        function createFullTable() {
+            const table = document.getElementById('multiplicationTable');
+            table.innerHTML = '';
+            table.style.gridTemplateColumns = 'repeat(13, 1fr)';
+            
+            // إنشاء الصف الأول (الرؤوس)
+            for (let i = 0; i <= 12; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell header';
+                cell.textContent = i === 0 ? '×' : i;
+                table.appendChild(cell);
+            }
+            
+            // إنشاء بقية الصفوف
+            for (let i = 1; i <= 12; i++) {
+                // رأس الصف
+                const rowHeader = document.createElement('div');
+                rowHeader.className = 'cell row-header';
+                rowHeader.textContent = i;
+                table.appendChild(rowHeader);
+                
+                // خلايا الصف
+                for (let j = 1; j <= 12; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.textContent = i * j;
+                    cell.id = `cell-${i}-${j}`;
+                    cell.onclick = function() {
+                        showMultiplication(i, j);
+                    };
+                    table.appendChild(cell);
+                }
+            }
+        }
+        
+        // عرض جدول بحجم معين
+        function showTable(size) {
+            currentTableSize = size;
+            document.getElementById('geometrySection').style.display = 'none';
+            document.getElementById('multiplicationSection').style.display = 'block';
+            createTable(size);
+            
+            // تحديث الأزرار النشطة
+            document.querySelectorAll('.table-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // عرض الجدول الكامل
+        function showFullTable() {
+            document.getElementById('geometrySection').style.display = 'none';
+            document.getElementById('multiplicationSection').style.display = 'block';
+            createFullTable();
+            
+            // تحديث الأزرار النشطة
+            document.querySelectorAll('.table-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // عرض قسم الهندسة
+        function showGeometry() {
+            document.getElementById('multiplicationSection').style.display = 'none';
+            document.getElementById('geometrySection').style.display = 'block';
+            
+            // تحديث الأزرار النشطة
+            document.querySelectorAll('.table-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // إعداد الرسم على الcanvas
+            setupCanvas();
+        }
+        
+        // إعداد الcanvas للرسم
+        function setupCanvas() {
+            const canvas = document.getElementById('geometryCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // تعيين حجم الcanvas بناءً على حجم العرض
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            // مسح الcanvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // رسم شبكة خلفية
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            
+            for (let x = 0; x <= canvas.width; x += 20) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            
+            for (let y = 0; y <= canvas.height; y += 20) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+        }
+        
+        // رسم شكل بناءً على النص المدخل
+        function drawShape() {
+            const shape = document.getElementById('shapeInput').value.toLowerCase();
+            const canvas = document.getElementById('geometryCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // مسح الcanvas أولاً
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            setupCanvas(); // إعادة رسم الشبكة
+            
+            // تعيين خصائص الرسم
+            ctx.strokeStyle = '#2e7d32';
+            ctx.fillStyle = 'rgba(76, 175, 80, 0.3)';
+            ctx.lineWidth = 3;
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const size = Math.min(canvas.width, canvas.height) * 0.3;
+            
+            switch(shape) {
+                case 'مربع':
+                    ctx.beginPath();
+                    ctx.rect(centerX - size/2, centerY - size/2, size, size);
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+                    
+                case 'مستطيل':
+                    ctx.beginPath();
+                    ctx.rect(centerX - size, centerY - size/2, size * 2, size);
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+                    
+                case 'مثلث':
+                    ctx.beginPath();
+                    ctx.moveTo(centerX, centerY - size/2);
+                    ctx.lineTo(centerX + size/2, centerY + size/2);
+                    ctx.lineTo(centerX - size/2, centerY + size/2);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+                    
+                case 'دائرة':
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, size/2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+                    
+                default:
+                    alert('الرجاء إدخال شكل صحيح: مربع، مستطيل، مثلث، دائرة');
+            }
+        }
+        
+        // مسح الcanvas
+        function clearCanvas() {
+            const canvas = document.getElementById('geometryCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            setupCanvas();
+        }
+        
+        // وظيفة لتحديد جدول معين
+        function highlightTable(num) {
+            resetHighlight();
+            for (let i = 1; i <= currentTableSize; i++) {
+                const cell1 = document.getElementById(`cell-${num}-${i}`);
+                const cell2 = document.getElementById(`cell-${i}-${num}`);
+                
+                if (cell1) cell1.classList.add('highlight');
+                if (cell2) cell2.classList.add('highlight');
+            }
+        }
+        
+        // وظيفة لإعادة تعيين التحديد
+        function resetHighlight() {
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => {
+                cell.classList.remove('highlight');
+            });
+        }
+        
+        // عرض نافذة الضرب
+        function showMultiplication(a, b) {
+            const result = a * b;
+            document.getElementById('popupTitle').textContent = `جدول ضرب ${a}`;
+            document.getElementById('popupContent').textContent = `${a} × ${b} = ${result}`;
+            document.getElementById('popup').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+        
+        // إغلاق نافذة البوب أب
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+        
+        // جزء التمرين
+        function generateQuestion() {
+            num1 = Math.floor(Math.random() * 12) + 1;
+            num2 = Math.floor(Math.random() * 12) + 1;
+            document.getElementById('num1').textContent = num1;
+            document.getElementById('num2').textContent = num2;
+            document.getElementById('answer').value = '';
+            document.getElementById('result').textContent = '';
+            document.getElementById('answer').focus();
+        }
+        
+        function checkAnswer() {
+            const userAnswer = parseInt(document.getElementById('answer').value);
+            const correctAnswer = num1 * num2;
+            const resultElement = document.getElementById('result');
+            
+            if (userAnswer === correctAnswer) {
+                resultElement.textContent = 'إجابة صحيحة! أحسنت!';
+                resultElement.className = 'result correct';
+            } else {
+                resultElement.textContent = `إجابة خاطئة. الإجابة الصحيحة هي ${correctAnswer}`;
+                resultElement.className = 'result incorrect';
+            }
+        }
+        
+        // تهيئة الصفحة عند التحميل
+        window.onload = function() {
+            createTable(12);
+            generateQuestion();
+            setupCanvas();
+            
+            // إضافة مستمع حدث لإغلاق البوب أب عند النقر خارجها
+            document.getElementById('overlay').addEventListener('click', closePopup);
+        };
+    </script>
+</body>
+</html>
